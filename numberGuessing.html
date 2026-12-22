@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumberGuessing</title>
+ 
+    <style>
+    #d1 {
+        width: 500px;
+        height: 500px;
+        border: 5px dashed black;
+        background-image: url("pic6.jpg");
+        background-size: cover;
+        background-position: center;
+        color:rgb(202, 202, 202);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+</style>
+</head>
+<body>
+    
+    <h1>Guess a Number 1-50</h1>
+    <div id="d1">
+        Enter a Number:<input type=number id="txtNum"><br>
+
+    <input type="button" value="Check" onclick="funGuess()"> <input type="button" value="Reset" onclick="funReset()">
+       <div id="d2">
+        
+    </div>
+    </div>
+   
+    
+    <script>
+   var txtNum=document.getElementById("txtNum");
+   var randomNum=parseInt(Math.random()*50);
+   
+   function funGuess()
+   {
+      var str="";
+    var Num=txtNum.value;
+     if(Num==randomNum)
+     {
+        str="YES YOU ARE CORRECT!!!!";
+     }
+     else if(Num>randomNum)
+     {
+        str="Higher Than the Random";
+
+     }
+     else if(Num<randomNum)
+     {
+          str="LOWER than the Random";
+     }
+     d2.innerHTML=str;
+   }
+
+   function funReset()
+   {
+    location.reload();
+
+   }
+    </script>
+    
+</body>
+</html>
